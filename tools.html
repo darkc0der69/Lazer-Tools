@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="version" content="1.73.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050807" />
+  <meta name="description" content="LAZER TOOLS — 339 tools, all live (Categories A–Y). Fast, private, local-only utilities that run entirely in your browser on vorhand.co.uk." />
+  <title>LAZER TOOLS — vorhand.co.uk</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LAZER Tools" />
+  <link rel="stylesheet" href="tools.css?v=1.73.0" />
+<link rel="stylesheet" href="./header.css?v=1.73.0" />
+<link rel="stylesheet" href="./featured.css?v=1.73.0" />
+  <script src="./header.js?v=1.73.0" defer></script>
+<script src="./pwa.js?v=1.73.0" defer></script>
+  <script src="./command-palette.js?v=1.73.0" defer></script>
+  <script src="./platform.js?v=1.73.0" defer></script>
+<script src="./featured.js?v=1.73.0" defer></script>
+  <script>
+    // Set the theme before first paint: saved choice wins, else follow the OS.
+    (function () {
+      try {
+        var saved = localStorage.getItem('vorhand-tools:theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) { /* storage unavailable: keep the dark default */ }
+    })();
+  </script>
+  <script type="module" src="tools-app.js?v=1.73.0"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tools</a>
+
+  <header class="u-header" data-section="tools">
+    <a class="u-home" href="./" aria-label="Home — choose Tools, Games, Jewish or About Me" title="Home"><span aria-hidden="true">🏠</span><span class="u-home-label">Home</span></a>
+    <p class="u-brand"><span class="u-caret" aria-hidden="true">&gt;_</span> LAZER <span class="u-brand-section">TOOLS</span></p>
+    <button class="u-menu-btn" type="button" aria-expanded="false" aria-controls="u-nav" aria-label="Open navigation menu"><span class="u-menu-icon" aria-hidden="true">☰</span><span class="u-menu-label">Menu</span></button>
+    <nav class="u-nav" id="u-nav" aria-label="Sections">
+      <a class="u-nav-link" href="./" aria-current="page"><span aria-hidden="true">🛠️</span> Tools</a>
+      <a class="u-nav-link" href="https://www.vorhand.co.uk/games"><span aria-hidden="true">🎮</span> Games</a>
+      <a class="u-nav-link" href="https://www.vorhand.co.uk/jewish"><span aria-hidden="true">🕎</span> Jewish Tools</a>
+      <a class="u-nav-link" href="https://www.vorhand.co.uk/about"><span aria-hidden="true">👤</span> About Me</a>
+      <span class="u-nav-sep" aria-hidden="true"></span>
+      <button class="u-nav-btn" id="permissions-toggle" type="button" aria-expanded="false" aria-controls="permissions-panel" aria-label="Notifications and permissions"><span aria-hidden="true">🔔</span> Alerts</button>
+
+      <button class="u-nav-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme" title="Switch theme"><span id="theme-toggle-icon" aria-hidden="true">☀</span><span id="theme-toggle-label">Light</span></button>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <!-- Hero + search -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="kicker">// ALL 339 LIVE &middot; v1.73.0</p>
+      <h1 id="hero-title">339 tools.<br /><span class="hero-accent">All live now.</span></h1>
+      <p class="hero-sub">
+        Complete: all <strong data-total-count>339</strong> tools are live
+        (categories A–Y), no fake stubs. Tools run locally in your browser —
+        the only external requests are clearly labelled opt-in lookups (DNS-over-HTTPS, Gravatar) that fire only when you click them.
+      </p>
+
+      <form class="search-form" id="search-form" role="search" autocomplete="off">
+        <label class="sr-only" for="tool-search">Search tools</label>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            class="search-input"
+            id="tool-search"
+            name="q"
+            type="search"
+            placeholder="Search tools — “diff”, “morse”…”"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+            aria-describedby="search-hint count-summary"
+          />
+          <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+        <p class="search-hint" id="search-hint">
+          Press <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> to search ·
+          <kbd>↑</kbd><kbd>↓</kbd> + <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to clear
+        </p>
+      </form>
+
+      <ul class="hero-stats" aria-label="Tools summary">
+        <li><strong>v1.73.0</strong><span>release</span></li>
+        <li><strong data-total-count>339</strong><span>tools registered</span></li>
+        <li><strong data-available-count>339</strong><span>live · categories A–Y</span></li>
+        <li><strong>Local</strong><span>no uploads</span></li>
+      </ul>
+
+      <section class="offline-panel" aria-labelledby="offline-title">
+        <h2 id="offline-title">⬇ Use all 339 tools offline</h2>
+        <p><strong>Download for offline use</strong> — saves all tools on this device.
+          Website still updates normally when you&rsquo;re online: nothing is cached
+          until you press the button, and a clear <em>Update available</em> button
+          appears whenever a new version is live. All local — no account, no tracking.</p>
+        <div class="offline-actions btn-group">
+          <button class="btn btn-primary offline-download" type="button" data-pwa-download>⬇ Download for offline use</button>
+          <button class="btn" type="button" data-pwa-install hidden>Install app</button>
+          <button class="btn" type="button" data-pwa-update-pack hidden>Update offline pack</button>
+          <button class="btn btn-ghost" type="button" data-pwa-clear hidden>Clear offline cache</button>
+        </div>
+        <div class="offline-progress" data-pwa-progress hidden>
+          <div class="offline-progress-track"><span data-pwa-progress-bar></span></div>
+          <p data-pwa-progress-label aria-live="polite"></p>
+        </div>
+        <p class="offline-status" data-pwa-status role="status" aria-live="polite"></p>
+        <p class="muted small" data-pwa-pack-info></p>
+        <p class="muted small" data-pwa-installed hidden>✓ Installed app — updates still arrive normally when you are online.</p>
+        <details class="tips-panel" id="permissions-panel">
+          <summary>🔔 Notifications, alarms &amp; permissions — all local, no push server</summary>
+          <p>Timers, the Pomodoro, kosher waiting timers and long jobs (video, PDF, ZIP…)
+            can <strong>ring, vibrate and notify you</strong> when they finish, and every long job
+            shows a progress bar with time elapsed and estimated time left. Notifications are
+            created <strong>on this device only</strong> — there is no push server, no account and
+            no tracking, and permission is only ever asked when you press the button below.</p>
+          <div class="offline-actions btn-group">
+            <button class="btn btn-primary" type="button" id="perm-notifications">🔔 Enable notifications</button>
+            <button class="btn" type="button" id="perm-test" hidden>Send a test notification</button>
+            <button class="btn" type="button" id="perm-persist">Keep offline data (persistent storage)</button>
+          </div>
+          <ul class="tips-strip" id="perm-list" aria-label="Permission status">
+            <li>Checking permissions…</li>
+          </ul>
+          <p class="muted small"><strong>Honest limit:</strong> alarms and notifications work while
+            LAZER Tools is open or recently in the background, as your phone allows. A fully closed
+            web app cannot guarantee ringing like a native alarm clock — that needs a server push
+            service, which this site deliberately does not use. For best results install the app,
+            allow notifications, and keep it open (timer tools can also keep the screen awake).
+            Camera, microphone and location are never asked for up front: the tool that needs one
+            asks at that moment, and only then. <strong>File access</strong> works the same way:
+            web apps cannot be granted blanket access to your filesystem — you pick each file
+            yourself through the system Files picker. “Open a file…” shows all file types, and
+            every tool picker has a “Show all files” toggle if Android only offers photos.</p>
+        </details>
+        <div class="open-file-block">
+          <h3>📂 Open a picture, song, video or file</h3>
+          <p>Pick <strong>any file</strong> — the button opens your full Files app with every
+            file type, not just photos — and LAZER Tools shows <strong>every tool that can
+            use it</strong>: compress a photo, trim a song, split a PDF, inspect an unknown
+            file. Each tool has a plain explanation; tap one and the file is loaded into it,
+            ready to go. Nothing is uploaded. You can also drag, drop or paste a file,
+            image, link or text onto this page.</p>
+          <div class="offline-actions btn-group">
+            <button class="btn btn-primary" type="button" data-open-file-btn>📂 Open a file…</button>
+            <input type="file" data-open-file-input multiple hidden accept="*/*" />
+          </div>
+          <div class="muted small">
+            <p><strong>Android — use Share, not “Open with”.</strong> Chrome for Android does
+              not put web apps in the file explorer’s “Open with” list. Instead:
+              1) install/update LAZER Tools from Chrome (<em>Install app</em>, not just a
+              home-screen shortcut); 2) open Gallery or Files and choose a picture, song,
+              video, file or link; 3) tap <strong>Share → LAZER Tools</strong>; 4) the picker
+              appears with every tool that can use it. If LAZER Tools is missing from Share,
+              uninstall the old shortcut/app, reopen this page in Chrome, install it again,
+              then test Share — that re-registers it with Android.</p>
+            <p><strong>Desktop Chrome/Edge/ChromeOS:</strong> after installing, right-click a
+              file and choose <em>Open with → LAZER Tools</em>. <strong>iPhone/iPad:</strong>
+              Safari does not offer “Open with” or share targets for web apps, so use the
+              <em>Open a file…</em> button above instead — it shows the same picker.</p>
+          </div>
+        </div>
+        <details class="tips-panel" id="tips-panel">
+          <summary>💡 Tips &amp; tricks — search, favourites, offline, deep links, easter eggs</summary>
+          <ul class="tips-strip" aria-label="Tips and tricks">
+            <li><strong>Search fast:</strong> press <kbd>/</kbd> or <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd> from anywhere, then <kbd>↑</kbd><kbd>↓</kbd> + <kbd>Enter</kbd> to open; <kbd>Esc</kbd> clears.</li>
+            <li><strong>Search forgives:</strong> synonyms and typos work — try “egg timer”, “yes or no”, “purify link”, “safelinks” or even “timmer”.</li>
+            <li><strong>Not sure what it is?</strong> Open <a href="#smart-paste-detector">Smart Paste</a>, paste the mystery text, and it routes you to the right tool.</li>
+            <li><strong>Heart your regulars:</strong> tap 🤍 on any tool to add it to ❤️ Your favourites at the top of this page (saved on this device only, no account); recently opened tools are remembered too.</li>
+            <li><strong>Deep links:</strong> every tool has a shareable link like <code>tools.html#basic-timer-and-stopwatch</code> — bookmark or send the exact tool.</li>
+            <li><strong>Offline:</strong> press <em>Download for offline use</em> above before travelling — timer, siddur, zmanim and all 339 tools then work with no signal, and an <em>Update available</em> button appears whenever a new version ships. Nothing is cached until you press it.</li>
+            <li><strong>Share / Open with:</strong> on Android, install from Chrome, then use <em>Share → LAZER Tools</em> from Gallery/Files (Android does not list web apps under “Open with”). On desktop Chrome/Edge/ChromeOS, installed LAZER Tools appears under <em>Open with</em>. On iPhone/iPad use the <em>Open a file…</em> button — same picker.</li>
+            <li><strong>Clean links:</strong> the <a href="#link-cleaner-and-local-shortener">Link Cleaner</a> strips tracking in bulk; its shortener aliases live only on this device (no server = no fake public short links).</li>
+            <li><strong>Alarms &amp; alerts:</strong> enable notifications in the 🔔 panel above and timers ring, vibrate and notify when done; long jobs show progress with an ETA and notify on completion. All local — no push server.</li>
+            <li><strong>Privacy:</strong> tools run locally — text, files and results stay on your device except clearly labelled opt-in lookups you click yourself.</li>
+          </ul>
+        </details>
+      </section>
+    </section>
+
+    <!-- Tool workspace (opened tool) -->
+    <section class="workspace" id="workspace" aria-labelledby="workspace-title" hidden>
+      <div class="workspace-head">
+        <button class="btn btn-ghost workspace-back" id="workspace-back" type="button">
+          <span aria-hidden="true">←</span> All tools
+        </button>
+        <a class="btn btn-ghost workspace-home" href="./" aria-label="Home — choose Tools, Games, Jewish or About Me"><span aria-hidden="true">🏠</span> Home</a>
+        <button class="btn btn-ghost workspace-pin" id="workspace-pin" type="button" data-heart aria-pressed="false">
+          <span aria-hidden="true">🤍</span> <span id="workspace-pin-label">Favourite</span>
+        </button>
+      </div>
+      <p class="workspace-meta" id="workspace-meta"></p>
+      <h2 class="workspace-title" id="workspace-title" tabindex="-1"></h2>
+      <p class="workspace-desc" id="workspace-desc"></p>
+      <div class="workspace-how" id="workspace-how" hidden></div>
+      <p class="workspace-status" id="workspace-status" role="status" aria-live="polite"></p>
+      <div id="workspace-progress" aria-live="off"></div>
+      <div class="workspace-mount" id="workspace-mount"></div>
+      <div class="workspace-actions btn-group">
+        <button class="btn btn-primary" id="copy-result" type="button">Copy Result</button>
+        <button class="btn" id="download-result" type="button">Download</button>
+        <button class="btn btn-ghost" id="clear-workspace" type="button">Clear</button>
+        <button class="btn btn-ghost" id="save-preset" type="button">💾 Save preset</button>
+      </div>
+      <div class="workspace-presets" id="workspace-presets" aria-label="Saved presets for this tool"></div>
+    </section>
+
+    <section class="browse-only" aria-label="Featured tools">
+      <div data-shelf="popular-tools"></div>
+      <div data-shelf="tools-media"></div>
+      <div data-shelf="tools-bundles"></div>
+      <div data-shelf="tools-gems"></div>
+      <div data-shelf="tools-new"></div>
+      <div data-shelf="tools-categories"></div>
+    </section>
+
+    <!-- Quick access / trending -->
+    <section class="section browse-only" id="quick-section" aria-labelledby="quick-title">
+      <div class="section-head">
+        <h2 id="quick-title">Quick access</h2>
+        <p class="section-sub">Start here — the live tools people reach for first.</p>
+      </div>
+      <div class="quick-strip" id="quick-access"></div>
+    </section>
+
+    <!-- Favourites (hearts) -->
+    <section class="section browse-only" id="pinned-section" aria-labelledby="pinned-title" hidden>
+      <div class="section-head">
+        <h2 id="pinned-title">❤️ Your favourites (0)</h2>
+        <p class="section-sub">Saved on this device only.</p>
+      </div>
+      <div class="mini-grid" id="pinned-grid"></div>
+    </section>
+
+    <!-- Recent -->
+    <section class="section browse-only" id="recent-section" aria-labelledby="recent-title" hidden>
+      <div class="section-head">
+        <h2 id="recent-title">Recently opened</h2>
+        <p class="section-sub">Your last 12, stored locally.</p>
+      </div>
+      <div class="mini-grid" id="recent-grid"></div>
+    </section>
+
+    <!-- Task shelves -->
+    <section class="section browse-only" id="shelves-section" aria-labelledby="shelves-title">
+      <div class="section-head">
+        <h2 id="shelves-title">What are you trying to do?</h2>
+        <p class="section-sub">Pick a job — we&rsquo;ll filter the registry down to it.</p>
+      </div>
+      <div class="shelf-grid" id="task-shelves"></div>
+    </section>
+
+    <!-- Category pills -->
+    <nav class="pills-wrap" aria-label="Filter tools by category">
+      <div class="pills" id="category-pills"></div>
+    </nav>
+
+    <!-- Results / browse grid -->
+    <section class="section results-section" aria-labelledby="results-heading">
+      <div class="section-head results-head">
+        <h2 id="results-heading">Browse tools</h2>
+        <div class="cat-head" id="cat-head" hidden></div>
+        <p class="count-summary" id="count-summary" aria-live="polite">339 tools shown · 339 available now · 339 registered</p>
+      </div>
+      <div class="results-grid" id="results-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="empty-title">No tools match that.</p>
+        <p class="muted">Try a shorter word, a synonym, or clear the search and filters to browse all 339 tools.</p>
+        <button class="btn btn-primary" id="empty-clear" type="button">Clear search &amp; filters</button>
+      </div>
+      <noscript>
+        <p class="error">LAZER TOOLS needs JavaScript — every tool runs locally in your browser, so there is no server version to fall back to.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Privacy:</strong> local-first. Tools run in your browser and your text, files and results stay on this device, except clearly labelled opt-in lookups (DNS-over-HTTPS, Gravatar) that only run when you click them. Favourites, recent, theme, scratchpad, case notes, minyan schedules and siddur preferences are stored only in this browser&rsquo;s local storage.</p>
+    <p class="muted small">LAZER TOOLS v1.73.0 · 339 tools · all live (categories A–Y) · <a href="./">vorhand.co.uk</a></p>
+  </footer>
+</body>
+</html>
