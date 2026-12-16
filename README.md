@@ -91,3 +91,5 @@ Found a bug or have an idea? Use the **Submit feedback / bug / idea** button in 
 ## Licence
 
 Original code in this repository is MIT licensed — see [LICENSE](LICENSE). Third-party texts and data keep their own licences and are **not** covered by the MIT licence; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for sources, licences and attribution.
+
+> Licence scope: MIT covers the original code in this repository only. Third-party texts, translations and data remain under their own licences and are not relicensed under MIT. See `THIRD-PARTY-NOTICES.md`.
