@@ -1,0 +1,254 @@
+/* LAZER featured shelves — v1.68.0.
+ * Play-store inspired, adapted to LAZER: full-width section title,
+ * two large pastel cards + a peek of the next on mobile, big icon
+ * tile, name + category only. Secondary shelves use small icon
+ * tiles; category shelves use blob tiles with counts.
+ * Performance rules: NO backdrop-filter or blur filters, no large soft shadows, no scale-on-scroll, transform /
+ * opacity only, containment on every shelf and card so scrolling
+ * stays crisp at full frame rate. Class names are feat-* on
+ * purpose: plain .shelf belongs to the Tools task-shelf buttons
+ * and must never collide with these rows again. */
+.feat-shelf{margin:2rem 0 .5rem;min-width:0;contain:layout style}
+.feat-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:1rem;width:100%;margin:0 0 .85rem}
+.feat-head-text{min-width:0}
+.feat-title{margin:0;font-size:clamp(1.45rem,5.5vw,2rem);line-height:1.12;
+  font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feat-sub{margin:.2rem 0 0;opacity:.72;font-size:.92rem;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feat-arrows{display:flex;gap:.5rem;flex:none}
+.feat-arrow{width:2.75rem;height:2.75rem;min-height:44px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(140,255,190,.4);background:rgba(8,20,14,.85);color:inherit;
+  font:inherit;font-size:1.15rem;font-weight:700;display:grid;place-items:center;
+  transition:border-color .15s ease,opacity .15s ease}
+.feat-arrow:hover:not(:disabled){border-color:rgba(140,255,190,.9)}
+.feat-arrow:disabled{opacity:.3;cursor:default}
+.feat-arrow:focus-visible,.feat-card:focus-visible,.feat-track:focus-visible{
+  outline:3px solid #39ff88;outline-offset:3px}
+.feat-track{display:flex;gap:.85rem;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-padding-left:.15rem;
+  padding:.15rem .15rem .65rem;margin:0 -.15rem;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-width:none;cursor:grab;contain:layout style}
+.feat-track::-webkit-scrollbar{display:none}
+.feat-track:active{cursor:grabbing}
+
+/* Large cards: ~44% of the row on mobile = 2 visible + peek. */
+.feat-card{--tint:#123524;--tint-2:#0a1f16;--accent:#39ff88;
+  scroll-snap-align:start;flex:0 0 44%;min-width:0;max-width:15.5rem;
+  display:flex;flex-direction:column;gap:.55rem;position:relative;
+  padding:1.05rem 1rem 1rem;border-radius:1.5rem;text-decoration:none;color:inherit;
+  background:linear-gradient(160deg,var(--tint),var(--tint-2));
+  border:1px solid rgba(140,255,190,.22);
+  contain:layout style paint}
+.feat-card:nth-child(4n+2){--tint:#2a1740;--tint-2:#170d26;--accent:#d783ff}
+.feat-card:nth-child(4n+3){--tint:#0d2c3d;--tint-2:#071a26;--accent:#38d6ff}
+.feat-card:nth-child(4n+4){--tint:#3a2c10;--tint-2:#241b08;--accent:#ffcf6b}
+.feat-card.accent-games{--tint:#2a1740;--tint-2:#170d26;--accent:#d783ff}
+.feat-card.accent-jewish{--tint:#3a2c10;--tint-2:#241b08;--accent:#ffcf6b}
+.feat-card.accent-about{--tint:#0d2c3d;--tint-2:#071a26;--accent:#38d6ff}
+.feat-icon-tile{align-self:center;width:5.4rem;height:5.4rem;flex:none;
+  display:grid;place-items:center;font-size:3rem;line-height:1;
+  border-radius:1.6rem;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.14)}
+.feat-card-title{font-size:1.05rem;font-weight:750;line-height:1.25;min-height:2.5em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feat-card-meta{font-size:.82rem;opacity:.75;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feat-card-meta .feat-dot{color:var(--accent)}
+
+/* Small icon-tile shelves (secondary rows). */
+.feat-shelf--small .feat-card{flex-basis:26%;max-width:8.5rem;padding:.85rem .6rem .8rem;
+  border-radius:1.25rem;text-align:center;align-items:center;background:none;border-color:transparent}
+.feat-shelf--small .feat-icon-tile{width:4.4rem;height:4.4rem;font-size:2.4rem;border-radius:1.35rem;
+  background:linear-gradient(160deg,var(--tint),var(--tint-2));border-color:rgba(140,255,190,.25)}
+.feat-shelf--small .feat-card-title{font-size:.92rem;min-height:2.4em;width:100%}
+.feat-shelf--small .feat-card-meta{width:100%}
+
+/* Browse-by-category blob tiles. */
+.feat-shelf--categories .feat-card{flex-basis:31%;max-width:10rem;padding:1rem .7rem .9rem;
+  border-radius:1.4rem;text-align:center;align-items:center}
+.feat-shelf--categories .feat-icon-tile{width:4.6rem;height:4.6rem;font-size:2.5rem;
+  border-radius:58% 42% 55% 45%/52% 58% 42% 48%;background:rgba(255,255,255,.1)}
+.feat-shelf--categories .feat-card-title{font-size:.98rem;min-height:2.4em;width:100%}
+.feat-shelf--categories .feat-card-meta{width:100%;font-weight:650;opacity:.85}
+
+.feat-progress{position:relative;height:.3rem;border-radius:999px;margin:.1rem .15rem 0;
+  background:rgba(140,255,190,.16);overflow:hidden}
+.feat-progress-thumb{position:absolute;top:0;left:0;height:100%;width:20%;border-radius:999px;
+  background:#39ff88;transform:translateX(0)}
+
+html[data-theme="light"] .feat-card{--tint:#dff5e6;--tint-2:#cdeed9;
+  border-color:rgba(0,110,60,.22);color:#07130c}
+html[data-theme="light"] .feat-card:nth-child(4n+2){--tint:#f0e2ff;--tint-2:#e2ccff}
+html[data-theme="light"] .feat-card:nth-child(4n+3){--tint:#d9f1ff;--tint-2:#bfe6ff}
+html[data-theme="light"] .feat-card:nth-child(4n+4){--tint:#fff0cf;--tint-2:#ffe3a3}
+html[data-theme="light"] .feat-card.accent-games{--tint:#f0e2ff;--tint-2:#e2ccff}
+html[data-theme="light"] .feat-card.accent-jewish{--tint:#fff0cf;--tint-2:#ffe3a3}
+html[data-theme="light"] .feat-card.accent-about{--tint:#d9f1ff;--tint-2:#bfe6ff}
+html[data-theme="light"] .feat-icon-tile{background:rgba(255,255,255,.65);border-color:rgba(0,110,60,.16)}
+html[data-theme="light"] .feat-shelf--small .feat-card{background:none;border-color:transparent}
+html[data-theme="light"] .feat-arrow{background:#fff;border-color:rgba(0,110,60,.4)}
+html[data-theme="light"] .feat-progress{background:rgba(0,110,60,.16)}
+html[data-theme="light"] .feat-progress-thumb{background:#0a7a3d}
+
+@media (min-width:700px){
+  .feat-card{flex-basis:31%}
+  .feat-shelf--small .feat-card{flex-basis:15%}
+  .feat-shelf--categories .feat-card{flex-basis:19%}
+}
+@media (min-width:1100px){
+  .feat-card{flex-basis:23.5%}
+  .feat-shelf--small .feat-card{flex-basis:11.5%}
+  .feat-shelf--categories .feat-card{flex-basis:15%}
+}
+@media (prefers-reduced-motion:reduce){
+  .feat-arrow{transition:none}
+  .feat-track{scroll-behavior:auto}
+}
+
+
+/* v1.68.0 — drag state: snap must not fight the pointer, no text
+   selection while dragging, softer modern tints. */
+.feat-track{user-select:none;-webkit-user-select:none}
+.feat-track.is-dragging{scroll-snap-type:none;cursor:grabbing}
+.feat-card{border-color:rgba(110,220,165,.2)}
+html[data-theme="light"] .feat-card{border-color:rgba(0,110,60,.16)}
+
+/* v1.68.0 — Recommended bundles: large pastel cards, 2x2 mini
+   icon grid, badge, name + count; tap opens the curated list. */
+.feat-shelf--bundles .feat-card{flex-basis:58%;max-width:19rem;text-align:left;align-items:stretch;font:inherit;cursor:pointer}
+.feat-bundle-badge{align-self:flex-start;padding:.28rem .65rem;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);
+  font-size:.78rem;font-weight:800;line-height:1}
+html[data-theme="light"] .feat-bundle-badge{background:rgba(255,255,255,.72);border-color:rgba(0,110,60,.18)}
+.feat-bundle-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;width:min(100%,9.5rem);margin:.35rem auto}
+.feat-bundle-icon{display:grid;place-items:center;aspect-ratio:1;border-radius:1.15rem;
+  font-size:2.15rem;line-height:1;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16)}
+html[data-theme="light"] .feat-bundle-icon{background:rgba(255,255,255,.72);border-color:rgba(0,110,60,.14)}
+.feat-bundle .feat-card-title{min-height:0}
+.feat-bundle[aria-expanded="true"]{outline:2px solid var(--accent);outline-offset:2px}
+.feat-bundle-panel{margin:.8rem .15rem 0;padding:1rem;border-radius:1.25rem;
+  border:1px solid rgba(110,220,165,.28);background:rgba(255,255,255,.035)}
+html[data-theme="light"] .feat-bundle-panel{background:#fff;border-color:#d7e6dc}
+.feat-bundle-panel[hidden]{display:none!important}
+.feat-bundle-panel h3{margin:0;font-size:1.15rem}
+.feat-bundle-panel p{margin:.3rem 0 .8rem;opacity:.78}
+.feat-bundle-list{display:grid;gap:.55rem}
+@media(min-width:700px){.feat-bundle-list{grid-template-columns:1fr 1fr}.feat-shelf--bundles .feat-card{flex-basis:38%}}
+.feat-bundle-row{display:flex;align-items:center;gap:.8rem;min-height:56px;padding:.55rem .7rem;
+  border-radius:1rem;text-decoration:none;color:inherit;border:1px solid rgba(110,220,165,.22)}
+html[data-theme="light"] .feat-bundle-row{border-color:#d7e6dc}
+.feat-bundle-row:hover{border-color:rgba(110,220,165,.65)}
+.feat-bundle-row-icon{display:grid;place-items:center;width:2.8rem;height:2.8rem;flex:none;
+  border-radius:.9rem;font-size:1.45rem;background:rgba(255,255,255,.09)}
+html[data-theme="light"] .feat-bundle-row-icon{background:#eef7f1}
+.feat-bundle-row span:nth-child(2){display:grid;gap:.1rem;min-width:0;flex:1}
+.feat-bundle-row strong,.feat-bundle-row small{overflow-wrap:anywhere}
+.feat-bundle-row small{opacity:.75;line-height:1.35}
+.feat-bundle-row:focus-visible{outline:3px solid #39ff88;outline-offset:2px}
+
+/* Hidden gems: ranked rows in swipeable columns (3 per column). */
+.feat-track--gems { gap: .8rem; padding-inline: .25rem; scroll-padding-inline: .25rem; }
+.feat-gem-col {
+  flex: 0 0 min(82%, 24rem); min-width: 0; scroll-snap-align: start;
+  display: grid; gap: .55rem; align-content: start;
+}
+@media (min-width: 760px) { .feat-gem-col { flex-basis: calc(50% - .4rem); } }
+.feat-gem {
+  display: flex; align-items: center; gap: .7rem;
+  padding: .65rem .8rem; border-radius: 16px; text-decoration: none;
+  background: var(--feat-surface, rgba(127,160,140,.10));
+  border: 1px solid var(--feat-border, rgba(127,160,140,.25));
+  color: inherit; min-height: 56px; box-sizing: border-box;
+}
+.feat-gem-rank {
+  flex: none; width: 1.55rem; height: 1.55rem; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; font-size: .82rem;
+  background: rgba(46,229,157,.16); color: #2ee59d;
+}
+.feat-gem-icon {
+  flex: none; width: 2.6rem; height: 2.6rem; border-radius: 12px;
+  display: grid; place-items: center; font-size: 1.35rem;
+  background: rgba(94,234,212,.13);
+}
+.feat-gem-text { display: grid; gap: .1rem; min-width: 0; }
+.feat-gem-text strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.feat-gem-text small { opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Heart buttons + scroll-compress transform origin. */
+.heart-btn[aria-pressed="true"] { border-color: rgba(255,90,120,.65) !important; }
+.feat-card, .feat-gem-col { transform-origin: center center; }
+@media (prefers-reduced-motion: reduce) {
+  .feat-card, .feat-gem-col { transform: none !important; opacity: 1 !important; }
+}
+
+html[data-theme="light"] .feat-arrow:focus-visible,html[data-theme="light"] .feat-card:focus-visible,html[data-theme="light"] .feat-track:focus-visible,html[data-theme="light"] .feat-gem:focus-visible{outline-color:#0a7a3d}
+
+/* Shelf arrows only where a mouse exists — finger scrolling needs
+   no arrows; cleaner headers on touch/mobile. */
+@media (hover:none), (pointer:coarse), (max-width:760px) {
+  .feat-arrows{display:none}
+}
+
+/* v1.68.0 category/featured shelves never hide under sticky header. */
+.feat-shelf{scroll-margin-top:84px}
+html{scroll-padding-top:84px}
+
+/* Desktop click fix: shelf cards are ordinary links. Native link
+   dragging is disabled inside drag-scroll shelves so a horizontal
+   drag scrolls instead of starting an HTML drag; plain click,
+   keyboard, middle-click and context-menu opening are untouched. */
+.feat-track .feat-card,.feat-track .feat-gem{-webkit-user-drag:none}
+
+
+/* v1.73.0 — no shelf arrows anywhere; green progress bar is a
+   draggable scrollbar with a generous touch/mouse hit area. */
+.feat-arrows,.feat-arrow{display:none!important}
+.feat-head{grid-template-columns:minmax(0,1fr)}
+.feat-progress{
+  height:1.15rem;margin:.15rem .15rem 0;background:transparent;
+  cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;
+}
+.feat-progress::before{
+  content:'';position:absolute;left:0;right:0;top:50%;height:.3rem;
+  transform:translateY(-50%);border-radius:999px;
+  background:rgba(140,255,190,.16);
+}
+html[data-theme="light"] .feat-progress{background:transparent}
+html[data-theme="light"] .feat-progress::before{background:rgba(0,110,60,.16)}
+.feat-progress-thumb{top:50%;height:.42rem;transform:translate(0,-50%)}
+.feat-progress:focus-visible{outline:3px solid #39ff88;outline-offset:2px;border-radius:999px}
+html[data-theme="light"] .feat-progress:focus-visible{outline-color:#0a7a3d}
+.feat-bundle-row{cursor:pointer}
+
+/* Unreleased fix — shelf meta readable in full, never ellipsised.
+   The players/device/input line on game cards (e.g. Air Hockey
+   "2P same screen · Phone · Two-finger touch"), bundle subtitles
+   and hidden-gem notes were nowrap + ellipsis, hiding exactly the
+   device recommendation the labels exist to show. Meta now wraps
+   by words; game/bundle cards reserve two meta lines so a shelf
+   row stays aligned (flex stretch already equalises card heights,
+   the reserve keeps one-line and two-line metas level), small
+   game cards reserve three, and short category counts keep one.
+   Shelf title/sub ellipsis above is left as-is: both are short
+   headings, not information the user asked to read in full.
+   Regression-tested in tests/featured.test.mjs. */
+.feat-card-meta{
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  overflow-wrap:break-word;
+}
+.feat-card.accent-games .feat-card-meta,
+.feat-bundle .feat-card-meta{min-height:2.6em}
+.feat-shelf--small .feat-card.accent-games .feat-card-meta{min-height:3.9em}
+.feat-shelf--categories .feat-card .feat-card-meta{min-height:1.3em}
+.feat-gem-text{flex:1 1 auto}
+.feat-gem-text small{
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  overflow-wrap:break-word;
+  line-height:1.35;
+}

@@ -1,0 +1,28 @@
+{
+  "name": "lazer-tools",
+  "version": "1.73.0",
+  "description": "339 free browser tools that run on your device \u2014 images, PDFs, video, audio, security, developer, finance and everyday utilities. No uploads, no sign-up, no tracking, offline-ready.",
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node smoke-test.mjs"
+  },
+  "homepage": "https://www.vorhand.co.uk/tools",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/darkc0der69/lazer-tools.git"
+  },
+  "keywords": [
+    "browser-tools",
+    "privacy",
+    "offline-first",
+    "pwa",
+    "javascript",
+    "no-upload",
+    "developer-tools",
+    "image-tools",
+    "pdf-tools",
+    "utilities"
+  ]
+}

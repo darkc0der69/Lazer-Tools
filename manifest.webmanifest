@@ -1,0 +1,254 @@
+{
+  "name": "LAZER Tools",
+  "short_name": "Tools",
+  "description": "339 free browser tools that run on your device \u2014 images, PDFs, video, audio, security, developer, finance and everyday utilities. No uploads, no sign-up, no tracking, offline-ready.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#050807",
+  "theme_color": "#050807",
+  "lang": "en-GB",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./?open=file",
+      "accept": {
+        "image/png": [
+          ".png"
+        ],
+        "image/jpeg": [
+          ".jpg",
+          ".jpeg"
+        ],
+        "image/webp": [
+          ".webp"
+        ],
+        "image/gif": [
+          ".gif"
+        ],
+        "image/svg+xml": [
+          ".svg"
+        ],
+        "image/bmp": [
+          ".bmp"
+        ],
+        "image/avif": [
+          ".avif"
+        ],
+        "image/x-icon": [
+          ".ico"
+        ],
+        "audio/mpeg": [
+          ".mp3"
+        ],
+        "audio/wav": [
+          ".wav"
+        ],
+        "audio/ogg": [
+          ".ogg",
+          ".oga"
+        ],
+        "audio/mp4": [
+          ".m4a"
+        ],
+        "audio/flac": [
+          ".flac"
+        ],
+        "audio/aac": [
+          ".aac"
+        ],
+        "audio/opus": [
+          ".opus"
+        ],
+        "video/mp4": [
+          ".mp4",
+          ".m4v"
+        ],
+        "video/webm": [
+          ".webm"
+        ],
+        "video/quicktime": [
+          ".mov"
+        ],
+        "video/x-matroska": [
+          ".mkv"
+        ],
+        "video/mpeg": [
+          ".mpg",
+          ".mpeg"
+        ],
+        "video/x-msvideo": [
+          ".avi"
+        ],
+        "application/pdf": [
+          ".pdf"
+        ],
+        "text/plain": [
+          ".txt",
+          ".log"
+        ],
+        "text/csv": [
+          ".csv"
+        ],
+        "application/json": [
+          ".json"
+        ],
+        "text/markdown": [
+          ".md",
+          ".markdown"
+        ],
+        "application/xml": [
+          ".xml"
+        ],
+        "application/yaml": [
+          ".yaml",
+          ".yml"
+        ],
+        "application/zip": [
+          ".zip"
+        ],
+        "text/calendar": [
+          ".ics"
+        ],
+        "text/vcard": [
+          ".vcf"
+        ],
+        "message/rfc822": [
+          ".eml"
+        ],
+        "application/x-subrip": [
+          ".srt"
+        ],
+        "text/vtt": [
+          ".vtt"
+        ],
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [
+          ".docx"
+        ],
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
+          ".xlsx"
+        ],
+        "image/heic": [
+          ".heic"
+        ],
+        "image/heif": [
+          ".heif"
+        ],
+        "image/tiff": [
+          ".tif",
+          ".tiff"
+        ],
+        "audio/aiff": [
+          ".aif",
+          ".aiff"
+        ],
+        "video/3gpp": [
+          ".3gp"
+        ],
+        "text/tab-separated-values": [
+          ".tsv"
+        ]
+      },
+      "icons": [
+        {
+          "src": "./favicon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ],
+      "launch_type": "multiple"
+    }
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
+  "share_target": {
+    "action": "./share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            "image/*",
+            "audio/*",
+            "video/*",
+            "text/*",
+            "application/*",
+            "message/*",
+            "font/*",
+            "model/*",
+            "application/pdf",
+            "application/json",
+            "application/zip",
+            "application/xml",
+            "application/yaml",
+            ".png",
+            ".jpg",
+            ".jpeg",
+            ".webp",
+            ".gif",
+            ".svg",
+            ".bmp",
+            ".avif",
+            ".mp3",
+            ".wav",
+            ".ogg",
+            ".m4a",
+            ".flac",
+            ".aac",
+            ".mp4",
+            ".webm",
+            ".mov",
+            ".mkv",
+            ".pdf",
+            ".txt",
+            ".csv",
+            ".json",
+            ".md",
+            ".xml",
+            ".yaml",
+            ".yml",
+            ".zip",
+            ".ics",
+            ".vcf",
+            ".eml",
+            ".srt",
+            ".vtt",
+            ".docx",
+            ".xlsx",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            ".heic",
+            ".heif",
+            ".tif",
+            ".tiff",
+            ".aiff",
+            ".3gp",
+            ".tsv"
+          ]
+        }
+      ]
+    }
+  }
+}

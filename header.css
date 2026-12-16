@@ -1,0 +1,137 @@
+/* Unified header system — v1.68.0
+   One header for gateway / tools / games / jewish / about.
+   Mobile: Home + brand + one Menu button; sections live in a labelled
+   nav sheet. Desktop: full text nav. No crammed circle icon rows. */
+.u-header{
+  --u-bg:#050a07; --u-panel:#0a140e; --u-line:#1f4030; --u-text:#eafff2;
+  --u-muted:#9fc7ae; --u-green:#39ff88; --u-green-dim:rgba(57,255,136,.12);
+  position:sticky; top:0; z-index:200;
+  display:flex; align-items:center; gap:.75rem;
+  min-height:60px; padding:.5rem .9rem;
+  background:var(--u-bg); opacity:1;
+  border-bottom:1px solid var(--u-line);
+  box-shadow:0 1px 0 rgba(0,0,0,.35);
+  font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--u-text);
+}
+html[data-theme="light"] .u-header{
+  --u-bg:#eef5f0; --u-panel:#ffffff; --u-line:#bcd8c6; --u-text:#0b2013;
+  --u-muted:#3d5c48; --u-green:#0a7a3d; --u-green-dim:rgba(10,122,61,.10);
+  box-shadow:0 1px 0 rgba(20,60,35,.18);
+}
+.u-header *{box-sizing:border-box}
+.u-header--fixed{position:fixed; left:0; right:0}
+.u-home,.u-menu-btn,.u-nav-link,.u-nav-btn{
+  display:inline-flex; align-items:center; gap:.45rem;
+  min-height:44px; padding:.5rem .85rem;
+  border:1px solid var(--u-line); border-radius:12px;
+  background:var(--u-panel); color:var(--u-text);
+  font:inherit; font-size:.92rem; font-weight:650; line-height:1;
+  text-decoration:none; white-space:nowrap; cursor:pointer; flex:none;
+  transition:border-color .18s ease,color .18s ease,background .18s ease;
+}
+.u-home:hover,.u-menu-btn:hover,.u-nav-link:hover,.u-nav-btn:hover{
+  border-color:var(--u-green); color:var(--u-green);
+}
+.u-home:focus-visible,.u-menu-btn:focus-visible,
+.u-nav-link:focus-visible,.u-nav-btn:focus-visible{
+  outline:2px solid var(--u-green); outline-offset:2px;
+}
+.u-brand{
+  margin:0; min-width:0; flex:0 1 auto;
+  font-size:1.02rem; font-weight:800; letter-spacing:.13em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--u-text);
+}
+.u-brand .u-caret{color:var(--u-green); letter-spacing:0}
+.u-brand .u-brand-section{color:var(--u-green)}
+.u-menu-btn{margin-left:auto}
+.u-menu-btn .u-menu-icon{font-size:1.05rem; line-height:1}
+.u-nav{display:flex; align-items:center; gap:.45rem; margin-left:auto}
+.u-nav-link[aria-current="page"]{
+  border-color:var(--u-green); color:var(--u-green); background:var(--u-green-dim);
+}
+.u-nav-sep{width:1px; align-self:stretch; margin:.35rem .15rem; background:var(--u-line)}
+@media (min-width:861px){
+  .u-menu-btn{display:none}
+  .u-nav{position:static; opacity:1; visibility:visible; pointer-events:auto; transform:none}
+}
+@media (max-width:860px){
+  .u-header{gap:.55rem; padding:.45rem .65rem}
+  .u-brand{font-size:.94rem; letter-spacing:.09em}
+  .u-nav{
+    position:absolute; top:calc(100% + 8px); left:.65rem; right:.65rem;
+    display:grid; gap:.4rem; margin:0; padding:.55rem;
+    background:var(--u-bg); border:1px solid var(--u-line); border-radius:16px;
+    box-shadow:0 10px 24px rgba(0,0,0,.4);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transform:translateY(-6px);
+    transition:opacity .18s ease,transform .18s ease,visibility .18s;
+  }
+  .u-nav.is-open{opacity:1; visibility:visible; pointer-events:auto; transform:none}
+  .u-nav-link,.u-nav-btn{
+    width:100%; min-height:50px; justify-content:flex-start;
+    padding:.7rem .9rem; font-size:1rem; border-radius:12px;
+  }
+  .u-nav-sep{width:auto; height:1px; margin:.2rem .1rem}
+}
+@media (max-width:400px){
+  .u-home{padding-inline:.65rem}
+  .u-home-label{display:none}
+  .u-brand{font-size:.88rem; letter-spacing:.07em}
+  .u-menu-btn{padding-inline:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .u-nav,.u-home,.u-menu-btn,.u-nav-link,.u-nav-btn{transition:none}
+}
+@media print{ .u-header{display:none!important} }
+
+/* v1.68.0 — softer modern header colour, same clean layout. */
+.u-header{--u-green:#2ee59d;--u-green-dim:rgba(46,229,157,.12);box-shadow:none}
+html[data-theme="light"] .u-header{box-shadow:none}
+
+/* Safe-area insets for installed app / notch devices. */
+.u-header{padding-top:max(.5rem,env(safe-area-inset-top));
+  padding-left:max(.9rem,env(safe-area-inset-left));
+  padding-right:max(.9rem,env(safe-area-inset-right))}
+@media(max-width:1180px){.u-nav-btn,.u-nav-link{padding-left:.55rem;padding-right:.55rem}}
+
+.u-download{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.5rem .8rem;border:1px solid var(--u-green);border-radius:12px;background:var(--u-green-dim);color:var(--u-text);font:inherit;font-size:.92rem;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;flex:none}
+.u-download:hover{color:var(--u-green)}
+.u-download:focus-visible{outline:2px solid var(--u-green);outline-offset:2px}
+.u-download:disabled{opacity:.75;cursor:default}
+@media (max-width:560px){.u-download{padding-inline:.6rem}.u-download-label{font-size:.85rem}}
+@media (max-width:400px){.u-download-label{display:none}.u-download{padding-inline:.65rem}}
+/* Gateway: Download app visually centred between brand and Menu/nav.
+   Auto margins centre it in the free space, so it never crowds or
+   overlaps either side on phone or desktop. Other pages unchanged. */
+.u-header[data-section="gateway"] .u-download{margin-inline:auto}
+.u-header[data-section="gateway"] .u-menu-btn{margin-left:0}
+.u-header[data-section="gateway"] .u-nav{margin-left:0}
+@media (max-width:400px){
+  .u-header[data-section="gateway"] .u-download{padding-inline:.55rem}
+  .u-header[data-section="gateway"] .u-download-label{display:inline;font-size:.8rem}
+  .u-header[data-section="gateway"] .u-brand{font-size:.82rem;letter-spacing:.05em}
+}
+
+/* Full-bleed header bar on every page: spans the whole screen width,
+   content stays padded inside. No side gaps. */
+.u-header{width:100%;box-sizing:border-box;margin:0;border-radius:0}
+
+/* Narrow phones with Home + brand + Download + Menu: Download becomes
+   icon-only and the brand shrinks instead of truncating to ">_ LA…". */
+@media (max-width:640px){
+  .u-header{gap:.45rem;padding-inline:.55rem}
+  .u-brand{font-size:.86rem;letter-spacing:.05em;flex:1 1 auto}
+  .u-home{padding-inline:.6rem}
+  .u-download{padding-inline:.6rem;min-width:44px;justify-content:center}
+  .u-download-label{display:none}
+  .u-menu-btn{padding-inline:.65rem}
+}
+@media (max-width:640px){
+  .u-header[data-section="gateway"] .u-download-label{display:inline;font-size:.8rem}
+  .u-header[data-section="gateway"] .u-brand{flex:0 1 auto}
+}
+@media (max-width:380px){
+  .u-header[data-section="gateway"] .u-download-label{display:none}
+  .u-home-label{display:none}
+}
